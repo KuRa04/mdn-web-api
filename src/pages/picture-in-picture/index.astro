@@ -1,0 +1,36 @@
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>Document PiP - シンプル例</title>
+</head>
+<body>
+  <h1>Document Picture-in-Picture API</h1>
+  
+  <video id="video" width="400" controls muted>
+    <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.webm" type="video/webm">
+  </video>
+  <br>
+  <button id="pipBtn">PiPで開く</button>
+
+  <script>
+    const video = document.getElementById('video');
+    const pipBtn = document.getElementById('pipBtn');
+
+    pipBtn.addEventListener('click', async () => {
+      // PiPウィンドウを開く
+      const pipWindow = await window.documentPictureInPicture.requestWindow({
+        width: 320,
+        height: 240,
+      });
+
+      // videoをPiPウィンドウに移動
+      pipWindow.document.body.appendChild(video);
+
+      // PiPウィンドウが閉じられたらvideoを元に戻す
+      pipWindow.addEventListener('pagehide', () => {
+        pipBtn.after(video);
+      });
+    });
+  </script>
+</body>
+</html>

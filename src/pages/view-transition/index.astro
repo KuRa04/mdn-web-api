@@ -1,0 +1,84 @@
+<html>
+  <head>
+    <title>View Transition with Navigation API</title>
+  </head>
+  <body>
+    <h1 id="demoTitle">View Transition Demo</h1>
+    <button id="navigationBtn">Navigate with View Transition</button>
+  </body>
+</html>
+<style>
+  h1 {
+    color: orange;
+  }
+  
+  /* View Transition アニメーション */
+  ::view-transition-old(root) {
+    animation: fade-out 0.3s ease-out;
+  }
+  
+  ::view-transition-new(root) {
+    animation: fade-in 0.3s ease-in;
+  }
+  
+  @keyframes fade-out {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+  
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+</style>
+<script>
+  // Navigation API で navigate イベントをインターセプトし、View Transition を適用
+  navigation.addEventListener('navigate', (event) => {
+    // 同一オリジンのナビゲーションのみ処理
+    if (!event.canIntercept || event.hashChange || event.downloadRequest) {
+      return;
+    }
+
+    event.intercept({
+      handler: async () => {
+        console.log('Navigating to:', event.destination.url);
+        
+        // View Transition API でページ遷移をアニメーション化
+        if (document.startViewTransition) {
+          await document.startViewTransition(async () => {
+            // 新しいページへの遷移処理
+            const response = await fetch(event.destination.url);
+            const html = await response.text();
+            
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(html, 'text/html');
+            
+            document.body.replaceChildren(...doc.body.childNodes);
+            
+            console.log('Page loaded with View Transition');
+          }).finished;
+        }
+        
+        // state を設定
+        navigation.updateCurrentEntry({ state: { foo: "bar", transitioned: true } });
+      }
+    });
+  });
+
+  document.getElementById('navigationBtn')?.addEventListener('click', async () => {
+    await navigation.navigate('/viewtransition/page1/', { 
+      info: "transition", 
+      history: "push" 
+    }).finished;
+    
+    console.log('State:', navigation.currentEntry.getState());
+  });
+</script>

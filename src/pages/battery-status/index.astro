@@ -1,0 +1,112 @@
+<html>
+  <body>
+    <div class="container">
+      <h1>Battery Status Demo</h1>
+      <div class="battery-container">
+        <div class="battery">
+          <div class="battery-level" id="batteryLevel"></div>
+        </div>
+        <div class="battery-tip"></div>
+      </div>
+      <p id="batteryText"></p>
+    </div>
+  </body>
+</html>
+<style>
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+
+  .container {
+    text-align: center;
+  }
+
+  h1 {
+    color: #333;
+    margin-bottom: 2rem;
+  }
+
+  .battery-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    margin: 2rem auto;
+  }
+
+  .battery {
+    width: 200px;
+    height: 100px;
+    border: 4px solid #333;
+    border-radius: 8px;
+    padding: 4px;
+    background: #fff;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .battery-level {
+    height: 100%;
+    background: linear-gradient(to right, #4ade80, #22c55e);
+    border-radius: 4px;
+    transition: width 0.3s ease, background 0.3s ease;
+    width: 100%;
+  }
+
+  .battery-level.low {
+    background: linear-gradient(to right, #ef4444, #dc2626);
+  }
+
+  .battery-level.medium {
+    background: linear-gradient(to right, #fbbf24, #f59e0b);
+  }
+
+  .battery-tip {
+    width: 8px;
+    height: 40px;
+    background: #333;
+    border-radius: 0 4px 4px 0;
+  }
+
+  #batteryText {
+    font-size: 1.2rem;
+    color: #666;
+    margin-top: 1rem;
+  }
+</style>
+<script>
+navigator.getBattery().then((battery) => {
+  updateLevelInfo();
+
+  battery.addEventListener("levelchange", () => {
+    updateLevelInfo();
+  });
+  
+  function updateLevelInfo() {
+    const level = battery.level * 100;
+    const batteryLevelEl = document.getElementById('batteryLevel');
+    const batteryTextEl = document.getElementById('batteryText');
+    
+    console.log(`Battery level: ${level}%`);
+    
+    // バッテリーレベルの幅を設定
+    batteryLevelEl.style.width = `${level}%`;
+    
+    // バッテリーレベルに応じて色を変更
+    batteryLevelEl.classList.remove('low', 'medium');
+    if (level <= 20) {
+      batteryLevelEl.classList.add('low');
+    } else if (level <= 50) {
+      batteryLevelEl.classList.add('medium');
+    }
+    
+    // テキスト表示
+    batteryTextEl.textContent = `Battery level: ${level}%`;
+  }
+});
+</script>

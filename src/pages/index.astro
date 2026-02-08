@@ -1,0 +1,74 @@
+---
+const apis = [
+  { path: 'battery-status', name: 'Battery Status API' },
+  { path: 'broadcast-channel', name: 'Broadcast Channel API' },
+  { path: 'clipboard', name: 'Clipboard API' },
+  { path: 'css-anchor-positioning', name: 'CSS Anchor Positioning' },
+  { path: 'device-memory', name: 'Device Memory API' },
+  { path: 'filesystem', name: 'File System API' },
+  { path: 'history', name: 'History API' },
+  { path: 'html-drag-and-drop', name: 'HTML Drag and Drop API' },
+  { path: 'navigation', name: 'Navigation API' },
+  { path: 'picture-in-picture', name: 'Document Picture-in-Picture API' },
+  { path: 'user-activation', name: 'UserActivation API' },
+  { path: 'view-transition', name: 'View Transition API' },
+];
+---
+
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Web API サンプル集</title>
+  </head>
+  <body>
+    <h1>Web API サンプル集</h1>
+    <p>各Web APIの動作確認ができます。</p>
+    <nav>
+      <ul>
+        {apis.map((api) => (
+          <li>
+            <a href={`/${api.path}/`}>{api.name}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </body>
+</html>
+
+<style>
+  body {
+    font-family: system-ui, sans-serif;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+
+  h1 {
+    color: #333;
+    border-bottom: 2px solid #007acc;
+    padding-bottom: 0.5rem;
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  li {
+    margin: 0.5rem 0;
+  }
+
+  a {
+    color: #007acc;
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    display: inline-block;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+  }
+
+  a:hover {
+    background-color: #f0f0f0;
+  }
+</style>

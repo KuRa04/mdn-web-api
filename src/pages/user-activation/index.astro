@@ -1,0 +1,66 @@
+<html>
+  <head>
+    <title>UserActivation</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        padding: 2rem;
+      }
+
+      #openBtn {
+        padding: 8px 16px;
+        cursor: pointer;
+      }
+
+      #userActivationResult {
+        margin-top: 1rem;
+      }
+
+      #myDialog {
+        padding: 1rem;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+      }
+
+      #myDialog::backdrop {
+        background: rgba(0, 0, 0, 0.5);
+      }
+    </style>
+  </head>
+  <body>
+    <button id="openBtn">open dialog</button>
+     <p id="userActivationResult"></p>
+
+    <dialog id="myDialog">
+      <h2>dialog</h2>
+      <p id="userActivationResultDialog"></p>
+      <button onclick="document.getElementById('myDialog').close()">close</button>
+    </dialog>
+  </body>
+</html>
+<script>
+  const result = document.getElementById('userActivationResult');
+  const dialog = document.getElementById('myDialog');
+  const resultDialog = document.getElementById('userActivationResultDialog');
+
+  const openDialog = () => {
+    if (navigator.userActivation.isActive) {
+      try {
+        dialog.showModal();
+        resultDialog.textContent = `UserActivation: ${navigator.userActivation.isActive} ユーザーアクティベーションが有効です`;
+      } catch (e) {
+        console.error('Failed to open dialog:', e);
+      }
+    }  
+  }
+
+  document.getElementById('openBtn').addEventListener('click', openDialog);
+
+  setTimeout(() => {
+    if (navigator.userActivation.isActive) {
+      dialog.showModal();
+    } else {
+      result.textContent = `UserActivation: ${navigator.userActivation.isActive} ユーザーアクティベーションが無効です`;
+    }
+  }, 1000);
+</script>

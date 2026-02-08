@@ -1,0 +1,20 @@
+<html>
+  <body>
+    <button id="pushBtn">Push State</button>
+    <button id="replaceBtn">Replace State</button>
+  </body>
+</html>
+<style>
+  h1 {
+    color: orange;
+  }
+</style>
+<script>
+  document.getElementById('pushBtn')?.addEventListener('click', () => {
+    history.pushState({ foo: "bar" }, '', '/history/');
+  });
+  document.getElementById('replaceBtn')?.addEventListener('click', () => {
+    history.replaceState({ foo: "baz" }, '', '/history/');
+
+  });
+</script>

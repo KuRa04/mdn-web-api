@@ -1,0 +1,33 @@
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>File Picker Example</title>
+</head>
+<body>
+  <h1>File System Access API - ファイル選択</h1>  
+  <button id="pickImage">画像を選択</button>
+  
+  <div id="result"></div>
+</body>
+<script>
+  const pickImageBtn = document.getElementById('pickImage');
+  const resultDiv = document.getElementById('result');
+
+  pickImageBtn.addEventListener('click', async () => {
+    try {
+      const [fileHandle] = await window.showOpenFilePicker({
+        types: [{
+          description: '画像ファイル',
+          accept: {
+            'image/*': ['.png', '.jpg', '.jpeg', '.gif']
+          }
+        }]
+      });
+      const file = await fileHandle.getFile();
+      resultDiv.innerText = `選択された画像ファイル: ${file.name}`;
+    } catch (error) {
+      resultDiv.innerText = `エラー: ${error.message}`;
+    }
+  });
+</script>
+</html>

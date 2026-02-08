@@ -1,0 +1,31 @@
+<html>
+  <body>
+    <button id="navigationBtn">navigation()</button>
+  </body>
+</html>
+<style>
+  h1 {
+    color: orange;
+  }
+</style>
+<script>
+  // navigation.addEventListener('navigate', (event) => {
+
+  //   event.intercept({
+  //     handler: async () => {
+  //       // state を設定
+  //       console.log('Navigating to:', event.destination.url);
+  //       navigation.updateCurrentEntry({ state: { foo: "bar" } });
+  //     }
+  //   });
+  // });
+
+  document.getElementById('navigationBtn')?.addEventListener('click', async () => {
+    await navigation.navigate('/navigation/page1/', { 
+      info: "transition", 
+      history: "push" 
+    }).finished;
+    
+    console.log('State:', navigation.currentEntry.getState()); // { foo: "bar" }
+  });
+</script>

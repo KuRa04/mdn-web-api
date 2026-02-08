@@ -1,0 +1,30 @@
+<html>
+  <body>
+    <p>copy</p>
+    <input id="copyInput" type="text">
+    <button id="copyBtn">copy</button>
+    <br/>
+    <p>paste</p>
+    <input id="pasteInput" type="text">
+    <button id="pasteBtn">paste</button>
+
+  </body>
+</html>
+<script>
+  document.getElementById('copyBtn').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(document.getElementById('copyInput').value);
+    } catch (err) {
+      console.error('Failed to copy text: ', err);
+    }
+  });
+
+  document.getElementById('pasteBtn').addEventListener('click', async () => {
+    try {
+      const text = await navigator.clipboard.readText();
+      document.getElementById('pasteInput').value = text;
+    } catch (err) {
+      console.error('Failed to read clipboard contents: ', err);
+    }
+  });
+</script>

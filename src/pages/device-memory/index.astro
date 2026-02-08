@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Device Memory API Demo</title>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Device Memory API Demo</h1>
+
+      <div class="card">
+        <h2>デバイスメモリ情報</h2>
+        <p id="memoryInfo">測定中...</p>
+        <div id="memoryBar" class="memory-bar"></div>
+      </div>
+    </div>
+  </body>
+</html>
+
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #f0f0f0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 600px;
+  }
+
+  h1 {
+    text-align: center;
+    margin-bottom: 2rem;
+    color: #333;
+  }
+
+  .card {
+    background: white;
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  }
+
+  h2 {
+    color: #333;
+    margin-bottom: 1rem;
+  }
+
+  #memoryInfo {
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+    color: #666;
+  }
+
+  .memory-bar {
+    height: 60px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+  }
+
+  /* メモリ容量に応じた色分け */
+  .memory-bar.low {
+    background: linear-gradient(135deg, #fbbf24, #f59e0b);
+    color: #78350f;
+  }
+
+  .memory-bar.medium {
+    background: linear-gradient(135deg, #60a5fa, #3b82f6);
+    color: white;
+  }
+
+  .memory-bar.high {
+    background: linear-gradient(135deg, #34d399, #10b981);
+    color: white;
+  }
+
+  .memory-bar.unknown {
+    background: linear-gradient(135deg, #94a3b8, #64748b);
+    color: white;
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const memoryInfo = document.getElementById('memoryInfo');
+    const memoryBar = document.getElementById('memoryBar');
+
+    if (!memoryInfo || !memoryBar) return;
+
+    const deviceMemory = 'deviceMemory' in navigator ? (navigator as any).deviceMemory : null;
+
+    // メモリ容量に応じた条件分岐（1箇所のみ）
+    if (deviceMemory === null) {
+      memoryInfo.textContent = 'Device Memory APIはサポートされていません';
+      memoryBar.className = 'memory-bar unknown';
+      memoryBar.textContent = 'サポートなし';
+    } else if (deviceMemory < 4) {
+      memoryInfo.textContent = `デバイスメモリ: ${deviceMemory} GB（低スペック）`;
+      memoryBar.className = 'memory-bar low';
+      memoryBar.textContent = '低スペック端末';
+    } else if (deviceMemory < 8) {
+      memoryInfo.textContent = `デバイスメモリ: ${deviceMemory} GB（中スペック）`;
+      memoryBar.className = 'memory-bar medium';
+      memoryBar.textContent = '中スペック端末';
+    } else {
+      memoryInfo.textContent = `デバイスメモリ: ${deviceMemory} GB（高スペック）`;
+      memoryBar.className = 'memory-bar high';
+      memoryBar.textContent = '高スペック端末';
+    }
+  });
+</script>
+</html>
